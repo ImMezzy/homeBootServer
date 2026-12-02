@@ -1,7 +1,8 @@
-package rut.home.tournaments.service;
+package rut.home.tournaments.services;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import rut.home.tournaments.dto.AddTournamentDto;
@@ -9,8 +10,8 @@ import rut.home.tournaments.dto.TournamentSummary;
 import rut.home.tournaments.models.entities.Tournament;
 import rut.home.tournaments.models.enums.Status;
 import rut.home.tournaments.repository.TournamentRepository;
-import rut.home.tournaments.service.exceptions.TournamentAlreadyExistsException;
-import rut.home.tournaments.service.exceptions.TournamentNotFoundException;
+import rut.home.tournaments.services.exceptions.TournamentAlreadyExistsException;
+import rut.home.tournaments.services.exceptions.TournamentNotFoundException;
 
 import java.util.List;
 import java.time.ZoneOffset;
@@ -48,6 +49,7 @@ public class TournamentServiceImpl implements TournamentService {
     }
 
     @Override
+    @PreAuthorize("hasRole('ADMIN')")
     @Transactional
     public TournamentSummary addTournament(AddTournamentDto form) {
         String title = form.getTitle().trim();
@@ -62,6 +64,7 @@ public class TournamentServiceImpl implements TournamentService {
     }
 
     @Override
+    @PreAuthorize("hasRole('ADMIN')")
     @Transactional
     public void addTournaments(List<AddTournamentDto> forms) {
         for (AddTournamentDto form : forms) {
@@ -74,6 +77,7 @@ public class TournamentServiceImpl implements TournamentService {
     }
 
     @Override
+    @PreAuthorize("hasRole('ADMIN')")
     @Transactional
     public void updateTournament(String tournamentTitle, AddTournamentDto form) {
         Tournament tournament = findTournament(tournamentTitle);
@@ -87,6 +91,7 @@ public class TournamentServiceImpl implements TournamentService {
     }
 
     @Override
+    @PreAuthorize("hasRole('ADMIN')")
     @Transactional
     public TournamentSummary updateTournament(UUID id, AddTournamentDto form) {
         Tournament tournament = findTournament(id);
@@ -101,6 +106,7 @@ public class TournamentServiceImpl implements TournamentService {
     }
 
     @Override
+    @PreAuthorize("hasRole('ADMIN')")
     @Transactional
     public void removeTournament(String tournamentTitle) {
         tournamentRepository.delete(findTournament(tournamentTitle));
@@ -108,6 +114,7 @@ public class TournamentServiceImpl implements TournamentService {
     }
 
     @Override
+    @PreAuthorize("hasRole('ADMIN')")
     @Transactional
     public void removeTournament(UUID id) {
         tournamentRepository.delete(findTournament(id));

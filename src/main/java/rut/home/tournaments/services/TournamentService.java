@@ -1,13 +1,9 @@
-package rut.home.tournaments.service;
+package rut.home.tournaments.services;
 
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import rut.home.tournaments.dto.AddTournamentDto;
-import rut.home.tournaments.dto.PageResponse;
-import rut.home.tournaments.dto.TournamentCreateRequest;
 import rut.home.tournaments.dto.TournamentSummary;
-import rut.home.tournaments.models.entities.Tournament;
 
 import java.util.List;
 import java.util.UUID;

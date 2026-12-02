@@ -1,7 +1,6 @@
-package rut.home.tournaments.service;
+package rut.home.tournaments.services;
 
 import rut.home.tournaments.dto.PlayerSummary;
-import rut.home.tournaments.models.entities.Player;
 import rut.home.tournaments.dto.AddPlayerDto;
 
 import java.util.List;

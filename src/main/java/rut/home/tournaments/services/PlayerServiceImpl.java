@@ -1,5 +1,6 @@
-package rut.home.tournaments.service;
+package rut.home.tournaments.services;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import rut.home.tournaments.dto.AddPlayerDto;
@@ -8,7 +9,7 @@ import rut.home.tournaments.models.entities.Player;
 import rut.home.tournaments.models.entities.Tournament;
 import rut.home.tournaments.repository.PlayerRepository;
 import rut.home.tournaments.repository.TournamentRepository;
-import rut.home.tournaments.service.exceptions.TournamentNotFoundException;
+import rut.home.tournaments.services.exceptions.TournamentNotFoundException;
 
 import java.util.List;
 
@@ -31,6 +32,7 @@ public class PlayerServiceImpl implements PlayerService {
     }
 
     @Override
+    @PreAuthorize("hasAnyRole('ADMIN', 'MODERATOR')")
     @Transactional
     public void addPlayer(AddPlayerDto form) {
         String tournamentTitle = form.getTournamentTitle().trim();

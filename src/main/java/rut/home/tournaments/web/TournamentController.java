@@ -9,10 +9,9 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import rut.home.tournaments.dto.AddTournamentDto;
 import rut.home.tournaments.dto.TournamentSummary;
-import rut.home.tournaments.models.entities.Tournament;
-import rut.home.tournaments.service.TournamentService;
-import rut.home.tournaments.service.exceptions.PlayerLimitException;
-import rut.home.tournaments.service.exceptions.TournamentAlreadyExistsException;
+import rut.home.tournaments.services.TournamentService;
+import rut.home.tournaments.services.exceptions.PlayerLimitException;
+import rut.home.tournaments.services.exceptions.TournamentAlreadyExistsException;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 

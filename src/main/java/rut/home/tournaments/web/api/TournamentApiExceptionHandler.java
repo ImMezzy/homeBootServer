@@ -14,9 +14,9 @@ import org.springframework.web.context.request.ServletWebRequest;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import rut.home.tournaments.dto.ApiErrorResponse;
-import rut.home.tournaments.service.exceptions.PlayerLimitException;
-import rut.home.tournaments.service.exceptions.TournamentAlreadyExistsException;
-import rut.home.tournaments.service.exceptions.TournamentNotFoundException;
+import rut.home.tournaments.services.exceptions.PlayerLimitException;
+import rut.home.tournaments.services.exceptions.TournamentAlreadyExistsException;
+import rut.home.tournaments.services.exceptions.TournamentNotFoundException;
 
 import java.time.Instant;
 import java.util.LinkedHashMap;

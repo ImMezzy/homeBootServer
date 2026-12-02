@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{fragments/head}"></head>
 <body>
 <header th:replace="~{fragments/navbar}"></header>
@@ -41,10 +41,10 @@
     <a th:href="@{/tournaments}">
         Вернуться к списку турниров
     </a>
-    <a th:href="@{/tournaments/{title}/edit(title=${tournamentDetails.title})}">
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/tournaments/{title}/edit(title=${tournamentDetails.title})}">
         Редактировать
     </a>
-    <form th:action="@{/tournaments/{title}/delete(title=${tournamentDetails.title})}"
+    <form sec:authorize="hasRole('ADMIN')" th:action="@{/tournaments/{title}/delete(title=${tournamentDetails.title})}"
           method="post">
         <button type="submit">Удалить турнир</button>
     </form>

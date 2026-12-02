@@ -14,7 +14,7 @@ import rut.home.tournaments.dto.TournamentCreateRequest;
 import rut.home.tournaments.dto.TournamentDetailsResponse;
 import rut.home.tournaments.dto.TournamentSummaryResponse;
 import rut.home.tournaments.mappers.TournamentMapper;
-import rut.home.tournaments.service.TournamentService;
+import rut.home.tournaments.services.TournamentService;
 
 import java.util.UUID;
 

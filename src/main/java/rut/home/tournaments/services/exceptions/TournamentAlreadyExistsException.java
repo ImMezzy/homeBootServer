@@ -1,4 +1,4 @@
-package rut.home.tournaments.service.exceptions;
+package rut.home.tournaments.services.exceptions;
 
 public class TournamentAlreadyExistsException extends RuntimeException
 {

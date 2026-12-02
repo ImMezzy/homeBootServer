@@ -12,11 +12,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import rut.home.tournaments.dto.AddPlayerDto;
 import rut.home.tournaments.models.enums.Status;
-import rut.home.tournaments.repository.PlayerRepository;
-import rut.home.tournaments.repository.TournamentRepository;
-import rut.home.tournaments.service.PlayerService;
-import rut.home.tournaments.service.TournamentService;
-import rut.home.tournaments.service.exceptions.TournamentNotFoundException;
+import rut.home.tournaments.services.PlayerService;
+import rut.home.tournaments.services.TournamentService;
+import rut.home.tournaments.services.exceptions.TournamentNotFoundException;
 
 @Controller
 @RequestMapping("/players")

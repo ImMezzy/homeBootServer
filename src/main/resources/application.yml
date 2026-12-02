@@ -3,11 +3,15 @@ spring:
     default: database
   thymeleaf:
     cache: false
+  web:
+    error:
+      include-message: never
+      include-stacktrace: never
 
 server:
-  error:
-    include-message: never
-    include-stacktrace: never
   servlet:
     session:
       tracking-modes: cookie
+      cookie:
+        http-only: true
+        same-site: lax
